@@ -51,3 +51,20 @@ keys, no paid services.
   before entering — the scanner only collects listings.
 
 MIT License.
+
+## Traced agent (Sentry Agent Tracing)
+
+`agent.py` wraps the scanner in a small tool-calling agent
+(local Ollama `qwen2.5:3b`) instrumented with Sentry Agent Tracing
+(manual `gen_ai` spans: `invoke_agent` → `chat` → `execute_tool` →
+`chat`, with real Ollama token counts).
+
+```bash
+pip install -r requirements.txt
+export SENTRY_DSN=<your-dsn>   # optional; without it, runs locally
+python3 agent.py --mode naive  # v1: full scan JSON into context
+python3 agent.py --mode fixed  # v2: compact top-15 shortlist
+```
+
+See `trace-results.md` for the naive-vs-fixed comparison that the
+traces exposed.
